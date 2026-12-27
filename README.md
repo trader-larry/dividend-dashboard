@@ -149,8 +149,8 @@ created from `holdings.example.csv`.
 
 Tick **Flag** in Edit holdings for anything you're not currently adding to or are
 cautiously watching. Its symbol is then highlighted in amber everywhere it appears:
-the main table (with a "Flagged" tag and an amber bar on the left), the ex-dividend
-list and calendar, the overlap panels, and the detail view. The **All / Flagged /
+the main table (with a "Flagged" tag and an amber bar on the left), the Calendar
+tab, the overlap panels, and the detail view. The **All / Flagged /
 Not flagged** switch next to the filter box shows all holdings, just the flagged
 ones, or just the rest. Typing "flagged" in the filter works too. The flag is saved in the `flagged` column of holdings.csv, so it travels
 with your file to your other computer (Export/Import and shared cloud folder both
@@ -219,7 +219,7 @@ Extras:
   your computer's setting; your choice is remembered in that browser.
 - Portfolio tiles: market value, annual and monthly income, portfolio yield,
   yield on cost, unrealized gain, weighted expense ratio, next ex-dividend.
-- Projected income by month and an upcoming ex-dividend & pay date calendar.
+- A Calendar tab: a month calendar of ex-dividend and pay dates with estimated cash, plus a filterable table of every date (this month, next 30 / 90 days or 12 months) that exports to CSV.
   Click any day with dates on it to see every symbol for that day, with amounts.
 - Detail view per symbol: 1-year price chart, dividends per share by year, dividend growth (1 year and
   5-year CAGR), years

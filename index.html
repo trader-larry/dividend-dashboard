@@ -43,8 +43,6 @@ main{padding:16px 20px;max-width:1700px;margin:0 auto}
 .tile{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
 .tile .k{color:var(--muted);font-size:12px}
 .tile .v{font-size:20px;font-weight:600;font-variant-numeric:tabular-nums}
-.row2{display:grid;grid-template-columns:1.35fr 1fr;gap:12px;margin-bottom:14px}
-@media (max-width:900px){.row2{grid-template-columns:1fr}}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
 .card h2{font-size:13px;margin:0 0 8px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
 .toolbar{display:flex;gap:10px;align-items:center;margin:0 0 8px;flex-wrap:wrap}
@@ -130,23 +128,36 @@ svg text{fill:var(--muted);font-size:11px}
 .seg button{border:0;background:transparent;padding:3px 10px;font-size:12px;color:var(--muted)}
 .btns .seg{align-self:center}
 .seg button.on{background:var(--panel);color:var(--ink);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.12)}
-.elist{max-height:270px;overflow-y:auto;font-size:13px}
-.eday{display:grid;grid-template-columns:88px 1fr;gap:8px;padding:5px 0;border-bottom:1px solid var(--line)}
-.eday:last-child{border-bottom:0}
-.eday{cursor:pointer} .eday:hover{background:color-mix(in srgb, var(--accent) 8%, transparent)}
-.eday .d{font-weight:600} .eday .d small{display:block;color:var(--muted);font-weight:400}
-.ev{display:flex;justify-content:space-between;gap:8px;cursor:pointer}
-.ev:hover .s{text-decoration:underline}
-.mnav{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:13px}
-.mnav button{padding:2px 10px}
-.mgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;font-size:11px}
-.mgrid .dow{color:var(--muted);text-align:center;padding:2px 0;font-weight:600}
-.mcell{min-height:52px;border:1px solid var(--line);border-radius:4px;padding:2px 3px;background:var(--panel);overflow:hidden}
+.mnav{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.mnav .mt{font-size:18px;font-weight:600;min-width:170px;text-align:center}
+.mnav button{padding:3px 10px}
+.mnav .sum{margin-left:auto;display:flex;gap:14px;font-size:13px;color:var(--muted)}
+.mnav .sum b{color:var(--ink);font-variant-numeric:tabular-nums}
+.mgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;font-size:12px}
+.mgrid .dow{color:var(--muted);text-align:center;padding:2px 0;font-weight:600;font-size:12px}
+.mcell{min-height:104px;border:1px solid var(--line);border-radius:6px;padding:4px 5px;background:var(--panel);overflow:hidden;display:flex;flex-direction:column}
+.mcell.we{background:var(--soft)}
 .mcell.out{opacity:.35}
+.mcell.past .n{opacity:.6}
 .mcell.today{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
-.mcell .n{color:var(--muted)}
+.mcell .n{color:var(--muted);display:flex;justify-content:space-between;gap:4px;font-variant-numeric:tabular-nums}
+.mcell.today .n strong{background:var(--accent);color:#fff;border-radius:10px;padding:0 6px}
+.mcell .dt{color:var(--ink);font-weight:600}
 .mcell.has{cursor:pointer} .mcell.has:hover{border-color:var(--accent)}
-.mcell .more{color:var(--muted);font-size:11px}
+.mcell .more{color:var(--muted);font-size:11px;margin-top:2px}
+.chip .a{float:right;font-weight:400;opacity:.8;margin-left:4px}
+.calcard{margin-bottom:14px}
+.caltbl td,.caltbl th{cursor:default}
+.caltbl tbody tr{cursor:pointer} .caltbl tbody tr:hover td{background:color-mix(in srgb, var(--accent) 8%, var(--panel))}
+.caltbl tr.newday td{border-top:2px solid var(--line)}
+.caltbl .nm{color:var(--muted);font-size:12px;max-width:260px;overflow:hidden;text-overflow:ellipsis}
+.caltbl td.fw{box-shadow:inset 4px 0 0 var(--watch)}
+.caltbl .dlink:hover{text-decoration:underline}
+.evk{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;font-weight:600;background:color-mix(in srgb, var(--accent) 18%, var(--panel))}
+.evk.pay{background:color-mix(in srgb, var(--pos) 18%, var(--panel))}
+.calbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#calPanel .calhead{flex-wrap:wrap}
+@media (max-width:700px){.mcell{min-height:64px;padding:2px 3px}.chip .a,.mcell .dt{display:none}.mnav .sum{margin-left:0;width:100%}}
 #ddlg{width:min(560px,94vw)}
 .dd-sec{margin:4px 0 12px} .dd-sec h3{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin:0 0 6px;display:flex;justify-content:space-between}
 .dd-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 14px;align-items:baseline;padding:6px 0;border-bottom:1px solid var(--line);cursor:pointer}
@@ -392,14 +403,6 @@ body.public-demo #plSave, body.public-demo #plSaveNew, body.public-demo #plDel{d
   <div id="updateBanner"></div>
   <div id="banner"></div>
   <div class="tiles" id="tiles"></div>
-  <div class="row2">
-    <div class="card"><h2>Projected income by month</h2><div id="incomeChart"></div></div>
-    <div class="card">
-      <div class="calhead"><h2>Upcoming ex-dividend &amp; pay dates</h2>
-        <div class="seg" id="calView"><button data-v="list">List</button><button data-v="month">Calendar</button></div></div>
-      <div id="calBody"></div>
-    </div>
-  </div>
   <div class="toolbar">
     <div class="tabs" id="tabs" role="tablist"></div>
     <input id="q" placeholder="Filter by symbol, name, focus…">
@@ -419,6 +422,7 @@ body.public-demo #plSave, body.public-demo #plSaveNew, body.public-demo #plDel{d
   <div id="resPanel" hidden></div>
   <div id="planPanel" hidden></div>
   <div id="sumPanel" hidden></div>
+  <div id="calPanel" hidden></div>
   <p class="foot">Data from Yahoo Finance, cached for 15 minutes. Yield (TTM) = last 12 months of dividends ÷ price; Fwd = latest payment × frequency ÷ price; Total return assumes dividends reinvested. Distribution type marked "est." is a guess from the fund's category: confirm with the fund's 19a-1 notices or your 1099-DIV and set it in Edit holdings. Not investment advice.</p>
 </main>
 
@@ -551,8 +555,10 @@ function renderOverlapPanels(){
 }
 
 // Each column: k=id, t=header, tab=which tab (0 = always shown), n=numeric, v=sort value, r=cell html
-const TABS = ['Price & fund', 'Dividends & income', 'Strategy & overlap', 'Holdings & performance', 'Monthly projections', 'Symbol comparison', 'Research', 'Planning', 'Summary'];
-const CMP_TAB = 6, RES_TAB = 7;
+const TABS = ['Price & fund', 'Dividends & income', 'Strategy & overlap', 'Holdings & performance', 'Monthly projections', 'Symbol comparison', 'Research', 'Planning', 'Summary', 'Calendar'];
+const CMP_TAB = 6, RES_TAB = 7, CAL_TAB = 10;
+// Order the tabs are shown in (ids stay fixed so saved tab choices keep working)
+const TAB_ORDER = [1,2,3,4,5,10,6,7,8,9];
 // Rolling 12 months for the projections tab, starting with the current month
 const PM = (()=>{ const n=new Date(); return Array.from({length:12},(_,i)=>{ const d=new Date(n.getFullYear(), n.getMonth()+i, 1);
   return {m:d.getMonth(), label:d.toLocaleDateString(undefined,{month:'short'})+" '"+String(d.getFullYear()).slice(2)}; }); })();
@@ -607,7 +613,7 @@ try{ tab = +localStorage.getItem('divdash.tab') || 1; }catch(e){}
 const visCols = () => COLS.filter(c=>c.tab===0||c.tab===tab);
 
 function renderTabs(){
-  $('tabs').innerHTML = TABS.map((t,i)=>`<button role="tab" class="tab${tab===i+1?' on':''}" aria-selected="${tab===i+1}" data-t="${i+1}">${t}</button>`).join('');
+  $('tabs').innerHTML = TAB_ORDER.map(id=>`<button role="tab" class="tab${tab===id?' on':''}" aria-selected="${tab===id}" data-t="${id}">${TABS[id-1]}</button>`).join('');
   document.querySelectorAll('#tabs .tab').forEach(b=>b.onclick=()=>{
     tab=+b.dataset.t; try{localStorage.setItem('divdash.tab',tab);}catch(e){}
     render();
@@ -641,10 +647,11 @@ function render(){
   if(!DATA) return;
   renderTabs();
   // The Symbol comparison tab has its own panel instead of the holdings table.
-  const cmp = tab===CMP_TAB, res = tab===RES_TAB, pln = tab===PLAN_TAB, sum = tab===SUM_TAB, own = cmp||res||pln||sum;
-  ['mainTable','q','count'].forEach(id=>$(id).hidden=own); $('cmpPanel').hidden=!cmp; $('resPanel').hidden=!res; $('planPanel').hidden=!pln; $('sumPanel').hidden=!sum;
+  const cmp = tab===CMP_TAB, res = tab===RES_TAB, pln = tab===PLAN_TAB, sum = tab===SUM_TAB, cal = tab===CAL_TAB, own = cmp||res||pln||sum||cal;
+  ['mainTable','q','count'].forEach(id=>$(id).hidden=own); $('cmpPanel').hidden=!cmp; $('resPanel').hidden=!res; $('planPanel').hidden=!pln; $('sumPanel').hidden=!sum; $('calPanel').hidden=!cal;
   if(!sum) $('sumPanel').innerHTML='';
-  if(own){ $('flagF').hidden=true; $('tabTop').hidden=true; $('tabTop').innerHTML=''; $('tab3extra').hidden=true; cmp?renderCompare():res?renderResearch():sum?renderSumTab():planRender(true); return; }
+  if(!cal) $('calPanel').innerHTML='';
+  if(own){ $('flagF').hidden=true; $('tabTop').hidden=true; $('tabTop').innerHTML=''; $('tab3extra').hidden=true; cmp?renderCompare():res?renderResearch():sum?renderSumTab():cal?renderCalTab():planRender(true); return; }
   renderHead();
   const rows = sortedRows(filteredRows());
   const cols = visCols();
@@ -765,8 +772,7 @@ function wireSize(rows, mv, redraw){
 }
 
 // ---- Ex-dividend calendar ----
-let EVENTS = [], calView = 'list', calMonth = null;
-try{ calView = localStorage.getItem('divdash.calView') || 'list'; }catch(e){}
+let EVENTS = [], calMonth = null;
 const ymd = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const parseD = s => new Date(s+'T12:00:00');
 // ex-date + gap, moved off weekends to the next Monday (payments land on business days)
@@ -801,39 +807,90 @@ function buildEvents(){
   });
   EVENTS.sort((a,b)=>a.date.localeCompare(b.date)||a.sym.localeCompare(b.sym));
 }
-function renderCal(){
-  document.querySelectorAll('#calView button').forEach(b=>{ b.classList.toggle('on', b.dataset.v===calView);
-    b.onclick=()=>{ calView=b.dataset.v; try{localStorage.setItem('divdash.calView',calView);}catch(e){} renderCal(); }; });
-  const body = $('calBody');
-  if(calView==='list'){
-    // every holding's next ex-date, plus anything else in the next 45 days
-    const cutoff = ymd(new Date(Date.now()+45*86400000)), seen = new Set();
-    const evs = EVENTS.filter(e=>{ if(e.kind==='pay') return e.date<=cutoff; const firstForSym=!seen.has(e.sym); seen.add(e.sym); return firstForSym || e.date<=cutoff; });
-    const byDay = {}; evs.forEach(e=>(byDay[e.date]=byDay[e.date]||[]).push(e));
-    body.innerHTML = Object.keys(byDay).length ? `<div class="elist">${Object.entries(byDay).map(([d,es])=>{
-      const dt=parseD(d), days=Math.round((dt-parseD(ymd(new Date())))/86400000);
-      return `<div class="eday" data-day="${d}" title="Click for this day's details"><div class="d">${dt.toLocaleDateString(undefined,{month:'short',day:'numeric'})}<small>${days===0?'today':days===1?'tomorrow':'in '+days+' days'}</small></div><div>${es.map(e=>`<div class="ev"><span><span class="s"><strong>${symHtml(e.sym)}</strong></span> <span class="muted">${e.kind==='pay'?'pays':'ex-div'}${e.amt?' ~'+fmt.money(e.amt,4)+'/sh':''}</span>${e.est?' <span class="est">est.</span>':''}</span><span>${e.cash?'~'+fmt.money(e.cash):''}</span></div>`).join('')}</div></div>`;}).join('')}</div>`
-      : '<p class="muted">No upcoming dates found.</p>';
-  } else {
-    if(!calMonth){ const n=new Date(); calMonth=new Date(n.getFullYear(), n.getMonth(), 1); }
-    const y=calMonth.getFullYear(), m=calMonth.getMonth(), start=new Date(y,m,1-new Date(y,m,1).getDay());
-    const byDay = {}; EVENTS.forEach(e=>(byDay[e.date]=byDay[e.date]||[]).push(e));
-    const mk = ymd(calMonth).slice(0,7);
-    const monthCash = EVENTS.filter(e=>e.kind==='ex'&&e.date.startsWith(mk)).reduce((a,e)=>a+(e.cash||0),0);
-    let cells='';
-    for(let i=0;i<42;i++){
-      const d=new Date(start.getFullYear(), start.getMonth(), start.getDate()+i), ds=ymd(d), es=byDay[ds]||[];
-      if(i===35 && d.getMonth()!==m) break;
-      cells += `<div class="mcell${d.getMonth()!==m?' out':''}${ds===ymd(new Date())?' today':''}${es.length?' has':''}"${es.length?` data-day="${ds}" title="Click for this day's details"`:''}><div class="n">${d.getDate()}</div>${es.slice(0,3).map(e=>`<span class="chip${e.kind==='pay'?' pay'+(e.est?' est':''):e.est?' est':''}${flagCls(e.sym)}" title="${esc(e.sym)} ${e.kind==='pay'?'pay date':'ex-dividend'}${e.est?' (estimated)':''}${e.amt?' · ~'+fmt.money(e.amt,4)+'/sh':''}${e.cash?' · ~'+fmt.money(e.cash):''}${flagCls(e.sym)?' · '+FLAG_TIP:''}">${esc(e.sym)}</span>`).join('')}${es.length>3?`<span class="more">+${es.length-3} more</span>`:''}</div>`;
-    }
-    body.innerHTML = `<div class="mnav"><button id="mPrev" aria-label="Previous month">‹</button><strong>${calMonth.toLocaleDateString(undefined,{month:'long',year:'numeric'})}</strong>${monthCash?`<span class="muted">~${fmt.money(monthCash,0)} goes ex-div</span>`:''}<button id="mNext" aria-label="Next month">›</button></div>
-      <div class="mgrid">${['S','M','T','W','T','F','S'].map(x=>`<div class="dow">${x}</div>`).join('')}${cells}</div>
-      <div class="legend"><span><span class="chip">SYM</span>confirmed ex-div</span><span><span class="chip est">SYM</span>estimated from payment cadence</span><span><span class="chip pay">SYM</span>announced pay date</span><span><span class="chip pay est">SYM</span>estimated pay date (ex-date + usual gap)</span></div>`;
-    $('mPrev').onclick=()=>{ calMonth=new Date(y,m-1,1); renderCal(); };
-    $('mNext').onclick=()=>{ calMonth=new Date(y,m+1,1); renderCal(); };
+// ---- Calendar tab: a month calendar with the full ex-dividend & pay date table below it ----
+let calType = 'all', calRange = 'month';
+try{ calType = localStorage.getItem('divdash.calType') || 'all'; calRange = localStorage.getItem('divdash.calRange') || 'month'; }catch(e){}
+const calTypeOk = e => calType==='all' || e.kind===calType;
+const daysFrom = ds => Math.round((parseD(ds)-parseD(ymd(new Date())))/86400000);
+const relDay = n => n===0?'today':n===1?'tomorrow':n<0?(-n===1?'yesterday':-n+' days ago'):'in '+n+' days';
+const segHtml = (id, opts, cur) => `<div class="seg" id="${id}">${opts.map(([v,l])=>`<button data-v="${v}" class="${cur===v?'on':''}">${l}</button>`).join('')}</div>`;
+function renderCalTab(){
+  const el = $('calPanel');
+  if(!calMonth){ const n=new Date(); calMonth=new Date(n.getFullYear(), n.getMonth(), 1); }
+  const y=calMonth.getFullYear(), m=calMonth.getMonth(), mk=ymd(calMonth).slice(0,7), today=ymd(new Date());
+  const isNow = mk===today.slice(0,7);
+  const evs = EVENTS.filter(calTypeOk);
+  const byDay = {}; evs.forEach(e=>(byDay[e.date]=byDay[e.date]||[]).push(e));
+  const inMonth = EVENTS.filter(e=>e.date.startsWith(mk));
+  const exCash = inMonth.filter(e=>e.kind==='ex').reduce((a,e)=>a+(e.cash||0),0);
+  const payCash = inMonth.filter(e=>e.kind==='pay').reduce((a,e)=>a+(e.cash||0),0);
+  // Summary tiles for what's coming up
+  const nextEx = EVENTS.find(e=>e.kind==='ex'), nextPay = EVENTS.find(e=>e.kind==='pay');
+  const d30 = ymd(new Date(Date.now()+30*86400000)), soon = EVENTS.filter(e=>e.date<=d30);
+  const nextTile = e => e ? `${symHtml(e.sym)} <span class="muted" style="font-size:13px">${parseD(e.date).toLocaleDateString(undefined,{month:'short',day:'numeric'})} · ${relDay(daysFrom(e.date))}</span>` : '—';
+  const tiles = [
+    ['Next ex-dividend', nextTile(nextEx)],
+    ['Next payment', nextTile(nextPay)],
+    ['Paid in the next 30 days (est.)', fmt.money(soon.filter(e=>e.kind==='pay').reduce((a,e)=>a+(e.cash||0),0),0)],
+    ['Dates in the next 30 days', `${soon.filter(e=>e.kind==='ex').length} ex-div · ${soon.filter(e=>e.kind==='pay').length} pay`],
+  ];
+  // Month grid
+  const start=new Date(y,m,1-new Date(y,m,1).getDay());
+  let cells='';
+  for(let i=0;i<42;i++){
+    const d=new Date(start.getFullYear(), start.getMonth(), start.getDate()+i), ds=ymd(d), es=byDay[ds]||[];
+    if(i===35 && d.getMonth()!==m) break;
+    const dayCash = es.filter(e=>e.kind==='pay').reduce((a,e)=>a+(e.cash||0),0);
+    const wd = d.getDay();
+    cells += `<div class="mcell${d.getMonth()!==m?' out':''}${wd===0||wd===6?' we':''}${ds<today?' past':''}${ds===today?' today':''}${es.length?' has':''}"${es.length?` data-day="${ds}" title="Click for this day's details"`:''}>
+      <div class="n"><strong>${d.getDate()}</strong>${dayCash?`<span class="dt" title="Estimated cash paid this day">~${fmt.money(dayCash,0)}</span>`:''}</div>
+      ${es.slice(0,5).map(e=>`<span class="chip${e.kind==='pay'?' pay':''}${e.est?' est':''}${flagCls(e.sym)}" title="${esc(e.sym)} ${e.kind==='pay'?'pay date':'ex-dividend'}${e.est?' (estimated)':''}${e.amt?' · ~'+fmt.money(e.amt,4)+'/sh':''}${e.cash?' · ~'+fmt.money(e.cash):''}${flagCls(e.sym)?' · '+FLAG_TIP:''}">${esc(e.sym)}${e.cash?`<span class="a">${fmt.money(e.cash,0)}</span>`:''}</span>`).join('')}
+      ${es.length>5?`<span class="more">+${es.length-5} more</span>`:''}</div>`;
   }
-  // List and calendar views: a click anywhere in a day opens that day's summary.
-  body.querySelectorAll('[data-day]').forEach(el=>el.onclick=()=>showDay(el.dataset.day));
+  // Table rows for the chosen range
+  const rangeEnd = {d30:ymd(new Date(Date.now()+30*86400000)), d90:ymd(new Date(Date.now()+90*86400000)), y1:'9999'}[calRange];
+  const rows = calRange==='month' ? evs.filter(e=>e.date.startsWith(mk)) : evs.filter(e=>e.date<=rangeEnd);
+  const H = Object.fromEntries(DATA.holdings.map(h=>[h.symbol,h]));
+  let prev='';
+  const trs = rows.map(e=>{ const h=H[e.sym]||{}, n=daysFrom(e.date), first=e.date!==prev; prev=e.date;
+    return `<tr data-s="${esc(e.sym)}" class="${first?'newday':''}">
+      <td>${first?`<span class="dlink" data-day="${e.date}" title="Show everything on this day"><strong>${parseD(e.date).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric',year:'numeric'})}</strong></span><div class="muted">${relDay(n)}</div>`:''}</td>
+      <td class="${flagCls(e.sym).trim()}"><div class="sym">${symHtml(e.sym)}</div><div class="nm" title="${esc(h.name||'')}">${esc(h.name||'')}</div></td>
+      <td><span class="evk${e.kind==='pay'?' pay':''}">${e.kind==='pay'?'Pay date':'Ex-dividend'}</span></td>
+      <td>${e.est?'<span class="est" title="Projected from the payment cadence or the usual ex-to-pay gap">estimated</span>':'<span class="est" style="border-style:solid">announced</span>'}</td>
+      <td><span class="pill">${esc(h.frequency||'—')}</span></td>
+      <td class="num">${e.amt?fmt.money(e.amt,4):'—'}</td>
+      <td class="num">${h.shares?(+h.shares).toLocaleString(undefined,{maximumFractionDigits:4}):'<span class="muted">watch</span>'}</td>
+      <td class="num">${e.cash?'~'+fmt.money(e.cash):'—'}</td></tr>`; }).join('');
+  const tEx = rows.filter(e=>e.kind==='ex').reduce((a,e)=>a+(e.cash||0),0), tPay = rows.filter(e=>e.kind==='pay').reduce((a,e)=>a+(e.cash||0),0);
+  const monthName = calMonth.toLocaleDateString(undefined,{month:'long',year:'numeric'});
+  el.innerHTML = `<div class="tiles">${tiles.map(([k,v])=>`<div class="tile"><div class="k">${k}</div><div class="v">${v}</div></div>`).join('')}</div>
+  <div class="card calcard">
+    <div class="calhead"><h2>Dividend calendar</h2>${segHtml('calType',[['all','All dates'],['ex','Ex-dividend'],['pay','Pay dates']],calType)}</div>
+    <div class="mnav"><button id="mPrev" aria-label="Previous month">‹</button><span class="mt">${monthName}</span><button id="mNext" aria-label="Next month">›</button>${isNow?'':'<button id="mToday">Today</button>'}
+      <span class="sum"><span>Goes ex-div <b>~${fmt.money(exCash,0)}</b></span><span>Paid <b>~${fmt.money(payCash,0)}</b></span><span>${inMonth.length} dates</span></span></div>
+    <div class="mgrid">${['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(x=>`<div class="dow">${x}</div>`).join('')}${cells}</div>
+    <div class="legend"><span><span class="chip">SYM</span>confirmed ex-div</span><span><span class="chip est">SYM</span>estimated ex-div (from payment cadence)</span><span><span class="chip pay">SYM</span>announced pay date</span><span><span class="chip pay est">SYM</span>estimated pay date (ex-date + usual gap)</span><span>Amounts are estimated cash for your shares; the number by a date is what pays that day.</span></div>
+  </div>
+  <div class="card">
+    <div class="calhead"><h2>Ex-dividend &amp; pay dates</h2><div class="calbar">${segHtml('calRange',[['month',esc(calMonth.toLocaleDateString(undefined,{month:'short',year:'numeric'}))],['d30','Next 30 days'],['d90','Next 90 days'],['y1','Next 12 months']],calRange)}<button id="calCsv" style="font-size:12px;padding:3px 10px">Export CSV</button></div></div>
+    <p class="muted small" style="margin:0 0 8px">${rows.length} dates${calType!=='all'?` (${calType==='ex'?'ex-dividend':'pay dates'} only)`:''} ${calType!=='pay'?` · goes ex-div ~${fmt.money(tEx,0)}`:''}${calType!=='ex'?` · paid ~${fmt.money(tPay,0)}`:''}. Click a row for the holding's details, or a date for that day.</p>
+    ${rows.length?`<div class="tablewrap" style="border:0"><table class="caltbl"><thead><tr><th>Date</th><th>Symbol</th><th>Event</th><th>Status</th><th>Payout</th><th class="num">Per share</th><th class="num">Shares</th><th class="num">Est. cash</th></tr></thead><tbody>${trs}</tbody></table></div>`:'<p class="muted">No dates in this range.</p>'}
+  </div>`;
+  const go = d => { calMonth=d; renderCalTab(); };
+  $('mPrev').onclick=()=>go(new Date(y,m-1,1)); $('mNext').onclick=()=>go(new Date(y,m+1,1));
+  if($('mToday')) $('mToday').onclick=()=>{ const n=new Date(); go(new Date(n.getFullYear(), n.getMonth(), 1)); };
+  el.querySelectorAll('#calType button').forEach(b=>b.onclick=()=>{ calType=b.dataset.v; try{localStorage.setItem('divdash.calType',calType);}catch(e){} renderCalTab(); });
+  el.querySelectorAll('#calRange button').forEach(b=>b.onclick=()=>{ calRange=b.dataset.v; try{localStorage.setItem('divdash.calRange',calRange);}catch(e){} renderCalTab(); });
+  el.querySelectorAll('.mgrid [data-day]').forEach(c=>c.onclick=()=>showDay(c.dataset.day));
+  el.querySelectorAll('.caltbl tbody tr').forEach(tr=>tr.onclick=ev=>{ const d=ev.target.closest('[data-day]'); d?showDay(d.dataset.day):showDetail(tr.dataset.s); });
+  $('calCsv').onclick=()=>{
+    const q = v => /[",\n]/.test(v) ? '"'+v.replace(/"/g,'""')+'"' : v;
+    const lines = [['Date','Symbol','Name','Event','Status','Payout','Per share','Shares','Est. cash'].join(',')].concat(rows.map(e=>{ const h=H[e.sym]||{};
+      return [e.date, e.sym, h.name||'', e.kind==='pay'?'Pay date':'Ex-dividend', e.est?'estimated':'announced', h.frequency||'', e.amt??'', h.shares??'', e.cash!=null?e.cash.toFixed(2):''].map(v=>q(String(v))).join(','); }));
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/csv'}));
+    a.download = `dividend-dates-${calRange==='month'?mk:calRange}.csv`; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  };
 }
 // Popup listing everything on one calendar day: ex-dividend dates and pay dates, with estimated cash.
 function showDay(ds){
@@ -868,10 +925,7 @@ function renderSummary(){
     ['Weighted expense ratio', fmt.pct(p.weighted_er,3)],
   ];
   $('tiles').innerHTML = tiles.map(([k,v])=>`<div class="tile"><div class="k">${k}</div><div class="v">${v}</div></div>`).join('');
-  buildEvents(); renderCal();
-  const m = p.monthly_income||[];
-  $('incomeChart').innerHTML = m.some(v=>v>0) ? barChart(m.map((v,i)=>({l:'JFMAMJJASOND'[i]+'​'+['an','eb','ar','pr','ay','un','ul','ug','ep','ct','ov','ec'][i],v})), {money:true,h:170})
-    : '<p class="muted">Add share counts in Edit holdings to see projected income.</p>';
+  buildEvents();
 }
 
 function barChart(items,{money=false,h=160,dec=2,lab:labFn=null,minW=320}={}){

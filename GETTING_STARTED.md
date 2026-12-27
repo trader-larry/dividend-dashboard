@@ -71,7 +71,7 @@ alone: keep a copy somewhere safe, and don't send it along if you share the dash
 - **Tabs:** Strategy & overlap, Holdings & performance, Monthly projections,
   Symbol comparison, Research (look up any ticker, owned or not), and Planning
   (try what-if allocations and save them as named scenarios).
-- **Calendar:** upcoming ex-dividend and pay dates. Click a day to see what's on it.
+- **Calendar tab:** a month calendar of ex-dividend and pay dates, with a table of every date below it. Click a day to see what's on it.
 - **Flag:** tick it in Edit holdings to highlight a holding you're watching.
 - **Auto / Light / Dark** in the header switches the theme.
 
