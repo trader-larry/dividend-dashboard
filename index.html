@@ -857,7 +857,7 @@ function renderCalTab(){
       <td>${first?`<span class="dlink" data-day="${e.date}" title="Show everything on this day"><strong>${parseD(e.date).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric',year:'numeric'})}</strong></span><div class="muted">${relDay(n)}</div>`:''}</td>
       <td class="${flagCls(e.sym).trim()}"><div class="sym">${symHtml(e.sym)}</div><div class="nm" title="${esc(h.name||'')}">${esc(h.name||'')}</div></td>
       <td><span class="evk${e.kind==='pay'?' pay':''}">${e.kind==='pay'?'Pay date':'Ex-dividend'}</span></td>
-      <td>${e.est?'<span class="est" title="Projected from the payment cadence or the usual ex-to-pay gap">estimated</span>':'<span class="est" style="border-style:solid">announced</span>'}</td>
+      <td>${e.est?'<span class="est" title="Projected from the payment cadence or the usual ex-to-pay gap">estimated</span>':'<span class="est">announced</span>'}</td>
       <td><span class="pill">${esc(h.frequency||'—')}</span></td>
       <td class="num">${e.amt?fmt.money(e.amt,4):'—'}</td>
       <td class="num">${h.shares?(+h.shares).toLocaleString(undefined,{maximumFractionDigits:4}):'<span class="muted">watch</span>'}</td>
